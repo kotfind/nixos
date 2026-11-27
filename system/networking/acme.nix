@@ -8,7 +8,8 @@ in {
       email = "kotfind@yandex.ru";
       dnsResolver = "1.1.1.1:53";
       dnsProvider = "dynu";
-      dnsPropagationCheck = false;
+      dnsAuthoritativePropagationCheck = false;
+      dnsRecursivePropagationCheck = false;
       environmentFile = config.sops.secrets.acmeEnv.path;
     };
 

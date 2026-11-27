@@ -34,7 +34,6 @@ in {
         pavucontrol
         pinta
         quadrapassel
-        rayforge
         simple-scan
         solvespace
         tigervnc
@@ -52,6 +51,7 @@ in {
       (mkFor hosts.pc [
         kdePackages.kdenlive
         steam-run
+        rayforge
       ])
     ];
 
