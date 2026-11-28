@@ -3,8 +3,8 @@
 in {
   hardware = {
     graphics = {
-      enable = trueFor hosts.pc;
-      enable32Bit = trueFor hosts.pc;
+      enable = true;
+      enable32Bit = true;
     };
     nvidia.open = trueFor hosts.pc;
   };
