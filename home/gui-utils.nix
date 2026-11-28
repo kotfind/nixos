@@ -6,6 +6,11 @@
 }: let
   inherit (config.hostlib) users hosts mkFor;
   inherit (lib) mkMerge getExe;
+
+  # temporary fix
+  rayforgePatched = pkgs.rayforge.overridePythonAttrs (_: {
+    doCheck = false;
+  });
 in {
   home.packages = with pkgs;
     mkMerge [
@@ -34,6 +39,7 @@ in {
         pavucontrol
         pinta
         quadrapassel
+        rayforgePatched
         simple-scan
         solvespace
         tigervnc
@@ -51,7 +57,6 @@ in {
       (mkFor hosts.pc [
         kdePackages.kdenlive
         steam-run
-        rayforge
       ])
     ];
 
