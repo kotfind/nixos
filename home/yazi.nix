@@ -5,7 +5,7 @@
     settings = {
       opener.vlc = [
         {
-          run = ''vlc --no-one-instance --no-one-instance-when-started-from-file "$@"'';
+          run = "vlc --no-one-instance --no-one-instance-when-started-from-file %s";
           orphan = true;
         }
       ];
