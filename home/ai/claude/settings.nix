@@ -2,6 +2,9 @@
   programs.claude-code.settings = {
     alwaysThinkingEnabled = false;
 
-    env.CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = "1";
+    env = {
+      CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = "1";
+      CLAUDE_CODE_AUTO_MODE_SERVER = 0;
+    };
   };
 }
