@@ -64,10 +64,5 @@ in {
     "qr" = getExe pkgs.qrencode |> (it: "${it} -t ansiutf8");
   };
 
-  programs.yazi = {
-    enable = true;
-    shellWrapperName = "y";
-  };
-
   services.playerctld.enable = true;
 }

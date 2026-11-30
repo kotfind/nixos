@@ -31,6 +31,7 @@ in {
     ./topiary
     ./wacom.nix
     ./xorg
+    ./yazi.nix
   ];
 
   home = {
