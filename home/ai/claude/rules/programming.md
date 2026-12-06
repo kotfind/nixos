@@ -22,15 +22,16 @@
 
 - Run the formatter matching the file type before committing. Do not ask for permission.
 - Formatter by file type:
-  - `.rs`: `rustfmt`
-  - `.nix`: `alejandra`
-  - `.lua`: `stylua`
-  - `.py`: `ruff`
-  - `.typ`: `typstyle`
-  - `.toml`: `tombi`
   - `.c`, `.cpp`: `clang-format`
   - `.elm`: `topiary`
   - `.jinja`: `djlint`
+  - `.js`, `.jsx`, `.ts`, `.tsx`: `biome`
+  - `.lua`: `stylua`
+  - `.nix`: `alejandra`
+  - `.py`: `isort`, `black`
+  - `.rs`: `leptosfmt`, `rustfmt`
+  - `.toml`: `tombi`
+  - `.typ`: `typstyle`
 
 ## Shell Commands
 
