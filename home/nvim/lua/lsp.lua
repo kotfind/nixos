@@ -149,7 +149,22 @@ local lsps = {
     tinymist = { on_attach = on_attach },
     nixd = { on_attach = on_attach },
     bashls = { on_attach = on_attach },
-    pyright = { on_attach = on_attach },
+    pyright = {
+        on_attach = on_attach,
+        settings = {
+            python = {
+                analysis = {
+                    autoImportCompletions = true,
+                    autoSearchPaths = false,
+
+                    reportUnusedImport = 'warning',
+                    reportUnusedVariable = 'warning',
+                    reportUnusedFunction = 'information',
+                    reportUnusedClass = 'information',
+                },
+            },
+        },
+    },
     dotls = { on_attach = on_attach },
     kotlin_language_server = { on_attach = on_attach },
     arduino_language_server = { on_attach = on_attach },
