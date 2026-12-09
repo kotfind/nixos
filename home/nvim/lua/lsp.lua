@@ -152,6 +152,9 @@ local lsps = {
     pyright = {
         on_attach = on_attach,
         settings = {
+            pyright = {
+                disableTaggedHints = false,
+            },
             python = {
                 analysis = {
                     autoImportCompletions = true,
