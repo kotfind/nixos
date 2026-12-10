@@ -33,7 +33,7 @@ end
 local function setup_sync_background()
     local theme_symlink = vim.fn.expand '~/.config/alacritty/active-theme.toml'
 
-    local timer = vim.uv.new_timer()
+    local timer = assert(vim.uv.new_timer())
     local timer_delay = 100 -- ms
 
     timer:start(
@@ -67,13 +67,24 @@ local function setup_sync_background()
 end
 
 local function setup_lualine()
-    require('lualine').setup {
+    local lualine = require 'lualine'
+
+    local refresh_events = lualine.get_config().options.refresh.events
+    vim.list_extend(refresh_events, { 'RecordingEnter', 'RecordingLeave' })
+
+    local function macro_recording_comp()
+        local reg = vim.fn.reg_recording()
+        return reg == '' and '' or '@' .. reg
+    end
+
+    lualine.setup {
         options = {
             theme = require 'lualine.themes.cyberdream',
             component_separators = {
                 left = '',
                 right = '',
             },
+            refresh = { events = refresh_events },
         },
 
         sections = {
@@ -84,9 +95,12 @@ local function setup_lualine()
                     path = 1,
                 },
             },
-            lualine_b = { 'branch' },
+            lualine_b = {
+                'branch',
+            },
             lualine_c = {},
             lualine_x = {
+                { macro_recording_comp, color = 'Function' },
                 {
                     'diagnostics',
                     update_in_insert = true,
