@@ -160,10 +160,13 @@ local lsps = {
                     autoImportCompletions = true,
                     autoSearchPaths = false,
 
-                    reportUnusedImport = 'warning',
-                    reportUnusedVariable = 'warning',
-                    reportUnusedFunction = 'information',
-                    reportUnusedClass = 'information',
+                    diagnosticSeverityOverrides = {
+                        reportUnusedImport = 'warning',
+                        reportUnusedVariable = 'warning',
+                        reportUnusedFunction = 'information',
+                        reportUnusedClass = 'information',
+                        reportMissingModuleSource = 'none',
+                    },
                 },
             },
         },
