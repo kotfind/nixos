@@ -22,6 +22,8 @@
   curlBin = getExe pkgs.curl;
   jqBin = getExe pkgs.jq;
   firefoxBin = getExe pkgs.firefox;
+  ssBin = getExe' pkgs.iproute2 "ss";
+  wcBin = getExe' pkgs.coreutils "wc";
 
   htopByMemBin = writeShellScript "htop-by-mem" ''
     ${alacrittyBin} -e ${htopBin} -s PERCENT_MEM
@@ -147,6 +149,9 @@ in {
           "battery"
           "brightness"
         ]
+        ++ optionals (trueFor hosts.pc) [
+          "ssh"
+        ]
         ++ [
           "deepseek"
           "music"
@@ -196,6 +201,30 @@ in {
         format = "<label>";
 
         label = " %percentage%%";
+      };
+
+      "module/ssh" = let
+        icon = "󰄙";
+      in {
+        type = "custom/script";
+
+        format = "<label>";
+        label = "%output%";
+
+        interval = 5;
+
+        exec = writeShellScript "polybar-ssh-connections" ''
+          set -euo pipefail
+
+          count="$(${ssBin} -Htn state established '( sport = :ssh )' | ${wcBin} -l)"
+
+          if [ "$count" -gt 0 ]
+          then
+            echo "%{F${crit}}${icon} $count%{F-}"
+          else
+            echo "${icon} 0"
+          fi
+        '';
       };
 
       "module/deepseek" = let
