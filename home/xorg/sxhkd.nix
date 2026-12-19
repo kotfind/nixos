@@ -8,7 +8,7 @@
 }: let
   inherit (lib) getExe getExe' escapeShellArgs;
   inherit (pkgs) writeShellScriptBin;
-  inherit (config.hostlib) trueFor hosts users;
+  inherit (config.hostlib) trueFor mkFor hosts users;
 
   focusOrOpenFirefox = getExe (import ./scripts/focus-or-open-firefox.nix {inherit pkgs;});
   bspcResizeNode = getExe (import ./scripts/bspc-resize-node.nix {inherit pkgs;});
@@ -32,11 +32,13 @@
   loginctl = getExe' pkgs.systemd "loginctl";
   pkill = getExe' pkgs.toybox "pkill";
   scrot = getExe pkgs.scrot;
+  xclip = getExe pkgs.xclip;
 
   scrotWithArgs = args:
     escapeShellArgs (
       [scrot]
       ++ args
+      ++ ["-e" "${xclip} -selection clipboard -t image/png -i $f"]
       ++ ["/tmp/screenshots/%s.png"]
     );
 
@@ -192,5 +194,11 @@ in {
       # password
       "super + e" = "${passmenuRofi} --type";
     };
+  };
+
+  xdg.configFile = mkFor users.kotfind {
+    "sxhkd/sxhkdrc".onChange = ''
+      ${pkill} -USR1 -x sxhkd || true
+    '';
   };
 }
