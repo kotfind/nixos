@@ -20,6 +20,8 @@
     then (getExe (import ./scripts/show-brightness-notify.nix {inherit pkgs config;}))
     else "";
 
+  passmenuRofi = getExe (import ./scripts/passmenu-rofi.nix {inherit pkgs lib;});
+
   bspc = getExe' pkgs.bspwm "bspc";
   alacritty = getExe inputs.alacritty-fcitx-patch.packages.${system}.alacritty;
   rofi = getExe pkgs.rofi;
@@ -28,7 +30,6 @@
   playerctl = getExe pkgs.playerctl;
   systemctl = getExe' pkgs.systemd "systemctl";
   loginctl = getExe' pkgs.systemd "loginctl";
-  passmenu = getExe' pkgs.pass "passmenu";
   pkill = getExe' pkgs.toybox "pkill";
   scrot = getExe pkgs.scrot;
 
@@ -189,7 +190,7 @@ in {
       "super + {_, shift} + f" = "${focusOrOpenFirefox} {normal,private}";
 
       # password
-      "super + e" = "${passmenu} --type";
+      "super + e" = "${passmenuRofi} --type";
     };
   };
 }
