@@ -192,7 +192,7 @@ in {
       "super + {_, shift} + f" = "${focusOrOpenFirefox} {normal,private}";
 
       # password
-      "super + e" = "${passmenuRofi} --type";
+      "super + e" = "${passmenuRofi} --type -i";
     };
   };
 
