@@ -40,6 +40,7 @@ in {
         pinta
         quadrapassel
         rayforgePatched
+        seamly2d
         simple-scan
         solvespace
         tigervnc
