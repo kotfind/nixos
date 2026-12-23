@@ -21,6 +21,10 @@ in {
 
       focus_follows_pointer = true;
       pointer_follows_monitor = true;
+
+      # fix dropped clicks on Qt dialogs when focus_follows_pointer is enabled
+      # https://github.com/baskerville/bspwm/issues/1540
+      click_to_focus = "none";
     };
 
     extraConfig = let
