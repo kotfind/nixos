@@ -21,6 +21,7 @@ in {
     ./mypaint.nix
     ./nvim
     ./pass.nix
+    ./plakativ.nix
     ./rust.nix
     ./scripts
     ./secrets
