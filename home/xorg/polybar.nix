@@ -24,6 +24,15 @@
   jqBin = getExe pkgs.jq;
   firefoxBin = getExe pkgs.firefox;
 
+  diskUsage =
+    writePython3Bin "polybar-disk-usage" {
+      libraries = with pkgs.python3Packages; [
+        click
+        psutil
+      ];
+    }
+    ./scripts/disk-usage.py;
+
   sshCountClient =
     writePython3Bin "polybar-ssh-count-client" {
       libraries = with pkgs.python3Packages; [
@@ -166,6 +175,7 @@ in {
           "volume"
           "cpu"
           "memory"
+          "disk"
           "tray"
         ]
       );
@@ -381,6 +391,24 @@ in {
             printf '%s\n' "$body"
           fi
         '';
+      };
+
+      "module/disk" = let
+        icon = "";
+      in {
+        type = "custom/script";
+
+        interval = 3;
+
+        format = "<label>";
+        label = "%output%";
+
+        exec = concatStringsSep " " [
+          (getExe diskUsage)
+          "--icon ${escapeShellArg icon}"
+          "--warn-color ${escapeShellArg warn}"
+          "--crit-color ${escapeShellArg crit}"
+        ];
       };
 
       "module/tray" = {
