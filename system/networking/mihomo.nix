@@ -142,7 +142,7 @@
     ph."mihomo-rules"
 
     # seeding don't work otherwise
-    "PROCESS-NAME,.transmission-qt-wrapped,DIRECT"
+    "PROCESS-PATH-REGEX,.*/\\.transmission-qt-wrapped,DIRECT"
     "DST-PORT,51413,DIRECT"
 
     "DOMAIN-SUFFIX,deepseek.com,DIRECT"
