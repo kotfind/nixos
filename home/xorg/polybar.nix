@@ -175,7 +175,8 @@ in {
           "volume"
           "cpu"
           "memory"
-          "disk"
+          # temporarily disabled:
+          # "disk"
           "tray"
         ]
       );
