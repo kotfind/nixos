@@ -10,6 +10,8 @@ in {
     curl
     bat
     xclip
+    xdotool
+    geckodriver
     xkill
     ncdu
     killall

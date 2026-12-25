@@ -20,6 +20,7 @@
 
 ## Formatting
 
+- In Markdown and Typst, put a blank line between list items when any item spans multiple lines.
 - Run the formatter matching the file type before committing. Do not ask for permission.
 - Formatter by file type:
   - `.c`, `.cpp`: `clang-format`
